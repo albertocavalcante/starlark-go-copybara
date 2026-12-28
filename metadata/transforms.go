@@ -15,6 +15,9 @@ import (
 	"github.com/albertocavalcante/starlark-go-copybara/transform"
 )
 
+// nameSquashNotes is the Starlark type and member name of the squash_notes transformation.
+const nameSquashNotes = "squash_notes"
+
 // SquashNotes is a transformation that squashes commit notes.
 //
 // Reference: https://github.com/google/copybara/blob/master/java/com/google/copybara/transform/metadata/MetadataSquashNotes.java
@@ -30,7 +33,7 @@ type SquashNotes struct {
 }
 
 func (s *SquashNotes) String() string { return "metadata.squash_notes()" }
-func (s *SquashNotes) Type() string   { return "squash_notes" }
+func (s *SquashNotes) Type() string   { return nameSquashNotes }
 func (s *SquashNotes) Freeze()        {}
 func (s *SquashNotes) Truth() starlark.Bool {
 	return starlark.True
@@ -116,7 +119,7 @@ func (s *SquashNotes) Apply(ctx *transform.Context) error {
 	}
 
 	if len(changes) > s.max {
-		sb.WriteString(fmt.Sprintf("  (And %d more changes)\n", len(changes)-s.max))
+		fmt.Fprintf(&sb, "  (And %d more changes)\n", len(changes)-s.max)
 	}
 
 	ctx.Message = sb.String()
@@ -149,7 +152,7 @@ func (s *SquashNotes) Reverse() transform.Transformation {
 
 // Describe implements Transformation.
 func (s *SquashNotes) Describe() string {
-	return "squash_notes"
+	return nameSquashNotes
 }
 
 // SaveAuthor is a transformation that saves the original author.

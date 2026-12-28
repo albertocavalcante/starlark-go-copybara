@@ -64,9 +64,9 @@ func (d *DestinationRef) URL() string {
 // Attr implements starlark.HasAttrs.
 func (d *DestinationRef) Attr(name string) (starlark.Value, error) {
 	switch name {
-	case "ref":
+	case attrRef:
 		return starlark.String(d.ref), nil
-	case "url":
+	case attrURL:
 		return starlark.String(d.url), nil
 	default:
 		return nil, nil
@@ -75,5 +75,5 @@ func (d *DestinationRef) Attr(name string) (starlark.Value, error) {
 
 // AttrNames implements starlark.HasAttrs.
 func (d *DestinationRef) AttrNames() []string {
-	return []string{"ref", "url"}
+	return []string{attrRef, attrURL}
 }

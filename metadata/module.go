@@ -25,7 +25,7 @@ import (
 var Module = &starlarkstruct.Module{
 	Name: "metadata",
 	Members: starlark.StringDict{
-		"squash_notes":    starlark.NewBuiltin("metadata.squash_notes", squashNotesFn),
+		nameSquashNotes:   starlark.NewBuiltin("metadata.squash_notes", squashNotesFn),
 		"save_author":     starlark.NewBuiltin("metadata.save_author", saveAuthorFn),
 		"restore_author":  starlark.NewBuiltin("metadata.restore_author", restoreAuthorFn),
 		"replace_message": starlark.NewBuiltin("metadata.replace_message", replaceMessageFn),

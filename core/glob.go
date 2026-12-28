@@ -82,6 +82,9 @@ func validateGlobPattern(pattern string) error {
 	return nil
 }
 
+// nameGlob is the Starlark type and member name of glob values.
+const nameGlob = "glob"
+
 // String implements starlark.Value.
 func (g *Glob) String() string {
 	var sb strings.Builder
@@ -90,7 +93,7 @@ func (g *Glob) String() string {
 		if i > 0 {
 			sb.WriteString(", ")
 		}
-		sb.WriteString(fmt.Sprintf("%q", p))
+		fmt.Fprintf(&sb, "%q", p)
 	}
 	sb.WriteString("]")
 
@@ -100,7 +103,7 @@ func (g *Glob) String() string {
 			if i > 0 {
 				sb.WriteString(", ")
 			}
-			sb.WriteString(fmt.Sprintf("%q", p))
+			fmt.Fprintf(&sb, "%q", p)
 		}
 		sb.WriteString("]")
 	}
@@ -111,7 +114,7 @@ func (g *Glob) String() string {
 
 // Type implements starlark.Value.
 func (g *Glob) Type() string {
-	return "glob"
+	return nameGlob
 }
 
 // Freeze implements starlark.Value.

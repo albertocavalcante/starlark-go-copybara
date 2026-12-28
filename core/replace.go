@@ -95,7 +95,7 @@ func (r *Replace) Apply(ctx *transform.Context) error {
 
 		// Only write if content changed
 		if newContent != string(content) {
-			if err := os.WriteFile(path, []byte(newContent), info.Mode()); err != nil {
+			if err := os.WriteFile(path, []byte(newContent), info.Mode()); err != nil { //nolint:gosec // path is from WalkDir in workdir; symlinks are skipped above
 				return fmt.Errorf("failed to write file %q: %w", relPath, err)
 			}
 		}

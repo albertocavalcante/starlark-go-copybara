@@ -30,7 +30,7 @@ var Module = &starlarkstruct.Module{
 		"replace":      starlark.NewBuiltin("core.replace", replaceFn),
 		"remove":       starlark.NewBuiltin("core.remove", removeFn),
 		"verify_match": starlark.NewBuiltin("core.verify_match", verifyMatchFn),
-		"glob":         starlark.NewBuiltin("core.glob", globFn),
+		nameGlob:       starlark.NewBuiltin("core.glob", globFn),
 	},
 }
 

@@ -127,6 +127,9 @@ const (
 	attrURL                    = "url"
 	attrRef                    = "ref"
 	attrPrimaryBranchMigration = "primary_branch_migration"
+	attrSubmodules             = "submodules"
+	attrFirstParent            = "first_parent"
+	attrPartialFetch           = "partial_fetch"
 )
 
 // Attr implements starlark.HasAttrs.
@@ -136,13 +139,13 @@ func (o *Origin) Attr(name string) (starlark.Value, error) {
 		return starlark.String(o.url), nil
 	case attrRef:
 		return starlark.String(o.ref), nil
-	case "submodules":
+	case attrSubmodules:
 		return starlark.String(o.submodules), nil
 	case "include_branch_commit_logs":
 		return starlark.Bool(o.includeBranchCommitLogs), nil
-	case "first_parent":
+	case attrFirstParent:
 		return starlark.Bool(o.firstParent), nil
-	case "partial_fetch":
+	case attrPartialFetch:
 		return starlark.Bool(o.partialFetch), nil
 	case attrPrimaryBranchMigration:
 		return starlark.Bool(o.primaryBranchMigration), nil
@@ -156,10 +159,10 @@ func (o *Origin) AttrNames() []string {
 	return []string{
 		attrURL,
 		attrRef,
-		"submodules",
+		attrSubmodules,
 		"include_branch_commit_logs",
-		"first_parent",
-		"partial_fetch",
+		attrFirstParent,
+		attrPartialFetch,
 		attrPrimaryBranchMigration,
 	}
 }

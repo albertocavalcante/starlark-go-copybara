@@ -15,6 +15,9 @@ import (
 	"go.starlark.net/starlarkstruct"
 )
 
+// attrPath is the name of the path attribute of folder origins and destinations.
+const attrPath = "path"
+
 // Module is the folder.* Starlark module.
 var Module = &starlarkstruct.Module{
 	Name: "folder",
@@ -76,7 +79,7 @@ func (o *Origin) MaterializeOutsideSymlinks() bool {
 // Attr implements starlark.HasAttrs for accessing origin properties.
 func (o *Origin) Attr(name string) (starlark.Value, error) {
 	switch name {
-	case "path":
+	case attrPath:
 		return starlark.String(o.Path()), nil
 	case "materialize_outside_symlinks":
 		return starlark.Bool(o.materializeOutsideSymlinks), nil
@@ -87,7 +90,7 @@ func (o *Origin) Attr(name string) (starlark.Value, error) {
 
 // AttrNames implements starlark.HasAttrs.
 func (o *Origin) AttrNames() []string {
-	return []string{"path", "materialize_outside_symlinks"}
+	return []string{attrPath, "materialize_outside_symlinks"}
 }
 
 // Destination represents a local folder destination.
@@ -136,7 +139,7 @@ func (d *Destination) Path() string {
 // Attr implements starlark.HasAttrs for accessing destination properties.
 func (d *Destination) Attr(name string) (starlark.Value, error) {
 	switch name {
-	case "path":
+	case attrPath:
 		return starlark.String(d.Path()), nil
 	default:
 		return nil, nil
@@ -145,7 +148,7 @@ func (d *Destination) Attr(name string) (starlark.Value, error) {
 
 // AttrNames implements starlark.HasAttrs.
 func (d *Destination) AttrNames() []string {
-	return []string{"path"}
+	return []string{attrPath}
 }
 
 // originFn implements folder.origin().

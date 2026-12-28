@@ -140,13 +140,13 @@ func (a *Author) Hash() (uint32, error) {
 	if a.email != "" {
 		h := uint32(0)
 		for _, c := range a.email {
-			h = h*31 + uint32(c)
+			h = h*31 + uint32(c) //nolint:gosec // runes from range over a string are never negative
 		}
 		return h, nil
 	}
 	h := uint32(0)
 	for _, c := range a.name {
-		h = h*31 + uint32(c)
+		h = h*31 + uint32(c) //nolint:gosec // runes from range over a string are never negative
 	}
 	return h, nil
 }

@@ -163,23 +163,23 @@ func (g *GitHubOrigin) PrimaryBranchMigration() bool {
 // Attr implements starlark.HasAttrs.
 func (g *GitHubOrigin) Attr(name string) (starlark.Value, error) {
 	switch name {
-	case "url":
+	case attrURL:
 		return starlark.String(g.url), nil
-	case "ref":
+	case attrRef:
 		return starlark.String(g.ref), nil
 	case "branch":
 		return starlark.String(g.branch), nil
-	case "submodules":
+	case attrSubmodules:
 		return starlark.String(g.submodules), nil
-	case "first_parent":
+	case attrFirstParent:
 		return starlark.Bool(g.firstParent), nil
-	case "partial_fetch":
+	case attrPartialFetch:
 		return starlark.Bool(g.partialFetch), nil
 	case "state":
 		return starlark.String(g.state), nil
 	case "review_state":
 		return starlark.String(g.reviewState), nil
-	case "primary_branch_migration":
+	case attrPrimaryBranchMigration:
 		return starlark.Bool(g.primaryBranchMigration), nil
 	default:
 		return nil, nil
@@ -189,15 +189,15 @@ func (g *GitHubOrigin) Attr(name string) (starlark.Value, error) {
 // AttrNames implements starlark.HasAttrs.
 func (g *GitHubOrigin) AttrNames() []string {
 	return []string{
-		"url",
-		"ref",
+		attrURL,
+		attrRef,
 		"branch",
-		"submodules",
-		"first_parent",
-		"partial_fetch",
+		attrSubmodules,
+		attrFirstParent,
+		attrPartialFetch,
 		"state",
 		"review_state",
-		"primary_branch_migration",
+		attrPrimaryBranchMigration,
 	}
 }
 
@@ -304,7 +304,7 @@ func (g *GitHubPrDestination) Integrates() []*IntegrateChanges {
 // Attr implements starlark.HasAttrs.
 func (g *GitHubPrDestination) Attr(name string) (starlark.Value, error) {
 	switch name {
-	case "url":
+	case attrURL:
 		return starlark.String(g.url), nil
 	case "destination_ref":
 		return starlark.String(g.destinationRef), nil
@@ -316,7 +316,7 @@ func (g *GitHubPrDestination) Attr(name string) (starlark.Value, error) {
 		return starlark.String(g.body), nil
 	case "draft":
 		return starlark.Bool(g.draft), nil
-	case "primary_branch_migration":
+	case attrPrimaryBranchMigration:
 		return starlark.Bool(g.primaryBranchMigration), nil
 	case "update_description":
 		return starlark.Bool(g.updateDescription), nil
@@ -328,13 +328,13 @@ func (g *GitHubPrDestination) Attr(name string) (starlark.Value, error) {
 // AttrNames implements starlark.HasAttrs.
 func (g *GitHubPrDestination) AttrNames() []string {
 	return []string{
-		"url",
+		attrURL,
 		"destination_ref",
 		"pr_branch",
 		"title",
 		"body",
 		"draft",
-		"primary_branch_migration",
+		attrPrimaryBranchMigration,
 		"update_description",
 	}
 }

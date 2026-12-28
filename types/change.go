@@ -88,7 +88,7 @@ func (c *Change) Files() []string {
 // Attr implements starlark.HasAttrs.
 func (c *Change) Attr(name string) (starlark.Value, error) {
 	switch name {
-	case "ref":
+	case attrRef:
 		return starlark.String(c.ref), nil
 	case "author":
 		return c.author, nil
@@ -114,5 +114,5 @@ func StringSliceToList(ss []string) *starlark.List {
 
 // AttrNames implements starlark.HasAttrs.
 func (c *Change) AttrNames() []string {
-	return []string{"author", "date_time", "files", "message", "ref"}
+	return []string{"author", "date_time", "files", "message", attrRef}
 }
